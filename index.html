@@ -1415,12 +1415,11 @@
       }
     });
 
-    const playlist = ['manasa.mp3', 'naga_chaitanya.mp3'];
-    let track = 0;
     const music = new Audio();
     music.preload = 'none';
     music.volume = 0.45;
-    music.src = playlist[track];
+    music.loop = true;
+    music.src = 'krishna_flute_ringtone.mp3';
     const soundBtn = document.getElementById('sound-toggle');
     const iconOn = document.getElementById('icon-sound-on');
     const iconOff = document.getElementById('icon-sound-off');
@@ -1447,12 +1446,8 @@
       updateSoundButton();
       showToast('Music unavailable. Tap the speaker to retry.');
     });
-    music.addEventListener('ended', () => {
-      track = (track + 1) % playlist.length;
-      music.src = playlist[track];
-      playMusic();
-    });
     soundBtn.addEventListener('click', () => {
+      if (royalScroll.open) return;
       if (music.paused || music.error) playMusic();
       else music.pause();
     });
