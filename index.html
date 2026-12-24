@@ -1039,10 +1039,11 @@
         },
         {
           theme: "koduku",
-          title: "Pelli Koduku",
           date: "Friday, Feb 19, 2027",
-          time: "7:00 AM",
-          location: "Kanakam Nivas",
+          ceremonies: [
+            { title: "Pelli Koduku", time: "7:00 AM", location: "Kanakam Nivas" },
+            { title: "Odugu", time: "10:00 AM", location: "Chandan Valley Resort" }
+          ],
           dressCode: "Traditional / ethnic wear"
         },
         {
@@ -1315,9 +1316,11 @@
             <div class="event-copy">
               ${backdrop ? '' : art}
               <span class="event-date">${ev.date}</span>
-              <h3 class="font-serif">${ev.title}</h3>
-              <p class="event-time">${ev.time}</p>
-              <p class="event-location">@&nbsp;${ev.location}</p>
+              ${(ev.ceremonies || [ev]).map(ceremony => `
+                <h3 class="font-serif">${ceremony.title}</h3>
+                <p class="event-time">${ceremony.time}</p>
+                <p class="event-location">@&nbsp;${ceremony.location}</p>
+              `).join('')}
               ${ev.dressCode ? `<p class="attire"><span>Dress code</span>${ev.dressCode}</p>` : ''}
               ${ev.note ? `<p class="event-note">${ev.note}</p>` : ''}
             </div>
